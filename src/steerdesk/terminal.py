@@ -16,7 +16,7 @@ def tmux(*args, check=True):
 def panes(session):
     if not shutil.which("tmux"):
         return {}
-    result = tmux("list-panes", "-s", "-t", "=" + session, "-F", "#{pane_id}|#{pane_dead}|#{pane_dead_status}", check=False)
+    result = tmux("list-panes", "-s", "-t", session, "-F", "#{pane_id}|#{pane_dead}|#{pane_dead_status}", check=False)
     if result.returncode:
         return {}
     return {parts[0]: parts[1:] for line in result.stdout.splitlines() if (parts := line.split("|"))}
@@ -94,14 +94,14 @@ def open_workspace(ws, shell=False, detach=False, restart=False):
             command = shlex.join(argv)
             if old:
                 pane = task["pane"]
-            elif tmux("has-session", "-t", "=" + session, check=False).returncode:
+            elif tmux("has-session", "-t", session, check=False).returncode:
                 pane = tmux("new-session", "-d", "-s", session, "-n", "tasks-1", "-x", "180", "-y", "45",
                             "-P", "-F", "#{pane_id}", "-c", task["worktree"], "/bin/sh").stdout.strip()
-                tmux("set-option", "-t", "=" + session, "mouse", "on")
-                tmux("set-option", "-t", "=" + session, "status-style", "bg=#142332,fg=#a7c5d9")
-                tmux("set-option", "-t", "=" + session, "status-left-length", "40")
-                tmux("set-option", "-t", "=" + session, "status-left", " STEERDESK | ")
-                tmux("set-option", "-t", "=" + session, "status-right", " Ctrl-b d: detach | Ctrl-b z: zoom ")
+                tmux("set-option", "-t", session, "mouse", "on")
+                tmux("set-option", "-t", session, "status-style", "bg=#142332,fg=#a7c5d9")
+                tmux("set-option", "-t", session, "status-left-length", "40")
+                tmux("set-option", "-t", session, "status-left", " STEERDESK | ")
+                tmux("set-option", "-t", session, "status-right", " Ctrl-b d: detach | Ctrl-b z: zoom ")
             elif index % 3 == 0:
                 pane = tmux("new-window", "-d", "-t", session + ":", "-n", f"tasks-{index // 3 + 1}",
                             "-P", "-F", "#{pane_id}", "-c", task["worktree"], "/bin/sh").stdout.strip()

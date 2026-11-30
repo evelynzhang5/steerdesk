@@ -28,7 +28,7 @@ class ExecutionTests(unittest.TestCase):
         d = self.ws.load()
         d["agent"] = [sys.executable, "-c", "from pathlib import Path; p=Path('counter'); p.write_text(str(int(p.read_text())+1) if p.exists() else '1'); print('fixture completed')"]
         self.ws.save(d)
-        self.addCleanup(lambda: run(["tmux", "kill-session", "-t", "=" + d["session"]], check=False))
+        self.addCleanup(lambda: run(["tmux", "kill-session", "-t", d["session"]], check=False))
         for name in ["method", "controls", "analysis", "fourth"]:
             self.ws.create(name, "Fixture task")
         open_workspace(self.ws, detach=True)
