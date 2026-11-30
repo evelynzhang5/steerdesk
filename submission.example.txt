@@ -1,0 +1,3 @@
+option: ade
+repo: https://github.com/evelynzhang5/steerdesk
+page: https://evelynzhang5.github.io/steerdesk/

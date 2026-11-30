@@ -13,3 +13,11 @@ runs this test on Python 3.10 and 3.12.
 The development host blocks tmux socket creation (`Operation not permitted`), so
 live tmux validation must run in CI or on a normal local terminal. No successful
 interactive LLM run is claimed by the fixture tests.
+
+## Verified run
+
+[GitHub Actions run 46494818359](https://github.com/evelynzhang5/steerdesk/actions/runs/46494818359)
+passed on Python 3.10 and 3.12 after fixing session targeting. This includes the
+real tmux integration test (not skipped). The development host additionally ran
+all three demo workers through `steerdesk.runner` and verified their fixture
+outputs successfully. The terminal screenshot documents that local status view.
