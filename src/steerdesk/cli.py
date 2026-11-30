@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shlex
 import sys
+import time
 from .core import DeskError, Workspace
 
 DEFAULT = Path.home() / ".local" / "share" / "steerdesk" / "default"
@@ -32,6 +33,16 @@ def parser():
     record.add_argument("--config")
     record.add_argument("--result")
     record.add_argument("--note")
+    status = sub.add_parser("status", help="Show process, file and verification status")
+    status.add_argument("--json", action="store_true")
+    status.add_argument("--watch", action="store_true", help="Refresh every two seconds")
+    launch = sub.add_parser("open", help="Open side-by-side interactive tmux panes")
+    launch.add_argument("--shell", action="store_true", help="Use shells instead of an agent")
+    launch.add_argument("--detach", action="store_true")
+    launch.add_argument("--restart", action="store_true", help="Explicitly relaunch ended tasks; running agents are preserved")
+    check = sub.add_parser("verify", help="Run an explicit check in a task worktree")
+    check.add_argument("name")
+    check.add_argument("command", nargs=argparse.REMAINDER)
     return p
 
 
@@ -53,7 +64,24 @@ def main(argv=None):
             print(ws.review(args.name))
         elif args.action == "record":
             print(json.dumps(ws.record(args.name, args.config, args.result, args.note), indent=2))
+        elif args.action == "open":
+            from .terminal import open_workspace
+            open_workspace(ws, args.shell, args.detach, args.restart)
+        elif args.action == "status":
+            from .terminal import format_status, status_rows
+            while True:
+                if args.watch and sys.stdout.isatty():
+                    print("\033[2J\033[H", end="")
+                print(json.dumps(status_rows(ws), indent=2) if args.json else format_status(ws), flush=True)
+                if not args.watch:
+                    break
+                time.sleep(2)
+        elif args.action == "verify":
+            from .verification import verify
+            return verify(ws, args.name, args.command)
         return 0
+    except KeyboardInterrupt:
+        return 130
     except (DeskError, OSError, ValueError) as exc:
         print(f"steerdesk: {exc}", file=sys.stderr)
         return 1
