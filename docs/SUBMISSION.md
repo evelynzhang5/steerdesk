@@ -20,15 +20,15 @@ Option: **ade**. Due December 9, 2026; late deadline December 10.
    `/docs`, then Save. The GitHub connector cannot configure Pages settings.
    Wait for publication and check https://evelynzhang5.github.io/steerdesk/
    in a signed-out browser. Do not submit a URL that still returns 404.
-2. Run the CPU demo on your Mac. Then launch your installed coding agents on
-   diffusion tasks and inspect at least one real edit and check result.
+2. The first real agent session is documented: interval-check, commit 8948562,
+   five files and independent passing verification. Next run the two-agent
+   walkthrough in [PARALLEL_DEMO.md](PARALLEL_DEMO.md).
 3. Add screenshots of your side-by-side agents and review/verification workflow
    to `docs/screenshots/`. Update `docs/index.html` to show them with captions.
-   Existing screenshot shows a real status command after deterministic fixture
-   workers; it is not evidence of a live LLM session.
-4. Add a paragraph describing your actual experience: task, result, failure or
-   limitation, and how you reviewed it. Do not claim GPU/model evaluation unless
-   you performed it.
+   The page now includes both the synthetic demo and Evelyn's real-agent status
+   screenshot. A screenshot of two agents working concurrently is still needed.
+4. The first-session paragraph is included. Add the parallel session's actual
+   results after verification. Do not claim GPU/model evaluation unless performed.
 5. Check the latest GitHub Actions result and all page links.
 6. Copy `submission.example.txt` to `submission.txt`, confirm both URLs, and upload
    that plain-text file to Gradescope.
