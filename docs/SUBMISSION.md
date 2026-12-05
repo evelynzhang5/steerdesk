@@ -21,12 +21,11 @@ Option: **ade**. Due December 9, 2026; late deadline December 10.
    Wait for publication and check https://evelynzhang5.github.io/steerdesk/
    in a signed-out browser. Do not submit a URL that still returns 404.
 2. The first real agent session is documented: interval-check, commit 8948562,
-   five files and independent passing verification. Next run the two-agent
-   walkthrough in [PARALLEL_DEMO.md](PARALLEL_DEMO.md).
-3. Add screenshots of your side-by-side agents and review/verification workflow
-   to `docs/screenshots/`. Update `docs/index.html` to show them with captions.
-   The page now includes both the synthetic demo and Evelyn's real-agent status
-   screenshot. A screenshot of two agents working concurrently is still needed.
+   five files and independent passing verification. The two-agent session is now
+   documented in [PARALLEL_DEMO.md](PARALLEL_DEMO.md); independently verify both tasks.
+3. Three two-agent screenshots are included: open terminals, completion handoffs,
+   and the pre-verification dashboard. Add a screenshot of both checks passing
+   after actually running them, plus source review evidence.
 4. The first-session paragraph is included. Add the parallel session's actual
    results after verification. Do not claim GPU/model evaluation unless performed.
 5. Check the latest GitHub Actions result and all page links.

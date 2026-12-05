@@ -4,6 +4,52 @@ Run from your SteerDesk checkout on your Mac. Your Claude CLI must already work.
 These tasks are independent, CPU-only helpers. They do not depend on the previous
 interval validator or each other. The two calls may consume agent credits.
 
+## Recorded two-agent session — December 5, 2026
+
+Evelyn opened two Claude Code sessions side by side in one SteerDesk tmux window.
+The seed-audit agent worked on seed/control auditing; the metric-summary agent
+worked on metric aggregation. Each used a separate Git worktree and branch.
+Both agents subsequently displayed completion handoffs.
+
+### 1. Two agent terminals open
+
+![Two Claude Code panes in different worktrees](screenshots/parallel-agents-open.webp)
+
+At 10:56 AM, the left pane identifies seed-audit and the right pane identifies
+metric-summary. Both are open at their prompts. This captures the side-by-side
+environment, not active editing by itself.
+
+### 2. Both agents report completion
+
+![Both agents display completion handoffs](screenshots/parallel-agents-completed.webp)
+
+The 10:58 AM capture shows both completion messages, each displaying 10:57 AM.
+They report task-specific implementation decisions and separate handoff paths.
+Displayed durations are 1m 31s and 1m 11s: agent-reported session durations,
+not a controlled speed comparison or precise overlap measurement.
+The metric-summary handoff explicitly labels its fixtures as synthetic.
+
+### 3. Dashboard before independent verification
+
+![Dashboard with two tasks and verification not run](screenshots/parallel-status-before-verification.webp)
+
+At 11:00 AM, the dashboard records:
+
+| Task | Process | Changed files | Verification |
+|---|---|---:|---|
+| seed-audit | running | 5 | not run |
+| metric-summary | running | 5 | not run |
+
+Their branches are steerdesk-71f324c8fb/seed-audit and
+steerdesk-71f324c8fb/metric-summary, with separate directories under
+~/steerdesk-parallel/worktrees/. “Running” means the interactive processes remain
+open, even after task completion. File counts compare against the recorded base.
+
+**Independent verification is pending in this screenshot.** Completion messages
+do not replace the verification commands below. No test counts, passing results,
+merge, or research/model evaluation are claimed for these two tasks yet. Source
+review is still needed to confirm the agents' claims about which files they touched.
+
 ## Prepare
 
 ```bash
@@ -76,5 +122,4 @@ Staging does not commit, merge or push. Before committing, ensure no generated
 cache files are staged. The final report should include observed changes, tests,
 limitations, and screenshots, without presenting fixture data as research findings.
 
-Status: instructions prepared; parallel execution on Evelyn's Mac has not yet
-been documented in this repository.
+Status: two-agent setup, completion messages and pre-verification dashboard documented. Independent verification and code review pending.
