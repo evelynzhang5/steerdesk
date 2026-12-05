@@ -29,26 +29,26 @@ Displayed durations are 1m 31s and 1m 11s: agent-reported session durations,
 not a controlled speed comparison or precise overlap measurement.
 The metric-summary handoff explicitly labels its fixtures as synthetic.
 
-### 3. Dashboard before independent verification
+### 3. Dashboard after independent verification
 
-![Dashboard with two tasks and verification not run](screenshots/parallel-status-before-verification.webp)
+![Dashboard with both tasks passing verification](screenshots/parallel-status-passed.webp)
 
-At 11:00 AM, the dashboard records:
+At 11:04 AM, the updated dashboard records:
 
 | Task | Process | Changed files | Verification |
 |---|---|---:|---|
-| seed-audit | running | 5 | not run |
-| metric-summary | running | 5 | not run |
+| seed-audit | running | 5 | passed |
+| metric-summary | running | 5 | passed |
 
 Their branches are steerdesk-71f324c8fb/seed-audit and
 steerdesk-71f324c8fb/metric-summary, with separate directories under
 ~/steerdesk-parallel/worktrees/. “Running” means the interactive processes remain
 open, even after task completion. File counts compare against the recorded base.
 
-**Independent verification is pending in this screenshot.** Completion messages
-do not replace the verification commands below. No test counts, passing results,
-merge, or research/model evaluation are claimed for these two tasks yet. Source
-review is still needed to confirm the agents' claims about which files they touched.
+**Both tasks passed independent verification.** The updated screenshot records
+successful checks through SteerDesk, beyond the agents\' completion messages.
+The image does not show test counts; none are inferred. It also does not establish
+merge status or research/model performance. Source review remains a separate step.
 
 ## Prepare
 
@@ -122,4 +122,4 @@ Staging does not commit, merge or push. Before committing, ensure no generated
 cache files are staged. The final report should include observed changes, tests,
 limitations, and screenshots, without presenting fixture data as research findings.
 
-Status: two-agent setup, completion messages and pre-verification dashboard documented. Independent verification and code review pending.
+Status: two-agent setup, completion messages and passing independent verification documented. Source review remains a separate step.
